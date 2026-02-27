@@ -32,6 +32,9 @@ build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 [C:/Users/arcomus/Desktop/DAM/Desarrollo de interfaces/Avalonia/avalonia_biblioteca/Proyecto/Views/ArticuloDialogView.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
+[C:/Users/arcomus/Desktop/DAM/Desarrollo de interfaces/Avalonia/avalonia_biblioteca/Proyecto/Views/BusquedaAvanzadaView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
 [C:/Users/arcomus/Desktop/DAM/Desarrollo de interfaces/Avalonia/avalonia_biblioteca/Proyecto/Views/MainWindowView.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 

@@ -131,11 +131,13 @@ public partial class MainWindowViewModel : ViewModelBase
     private async Task PrestarAsync()
     {
         if (ArticuloSeleccionado is null) return;
+        var titulo = ArticuloSeleccionado.Titulo;
+        var id     = ArticuloSeleccionado.Id!.Value;
         try
         {
-            _service.PrestarLibro(ArticuloSeleccionado.Id!.Value);
+            _service.PrestarLibro(id);
             CargarCatalogo();
-            MensajeEstado = $"Libro '{ArticuloSeleccionado.Titulo}' prestado.";
+            MensajeEstado = $"Libro '{titulo}' prestado.";
         }
         catch (Exception ex) { await _dialogs.ShowErrorAsync(ex.Message); }
     }
@@ -144,11 +146,13 @@ public partial class MainWindowViewModel : ViewModelBase
     private async Task DevolverAsync()
     {
         if (ArticuloSeleccionado is null) return;
+        var titulo = ArticuloSeleccionado.Titulo;
+        var id     = ArticuloSeleccionado.Id!.Value;
         try
         {
-            _service.DevolverLibro(ArticuloSeleccionado.Id!.Value);
+            _service.DevolverLibro(id);
             CargarCatalogo();
-            MensajeEstado = $"Libro '{ArticuloSeleccionado.Titulo}' devuelto.";
+            MensajeEstado = $"Libro '{titulo}' devuelto.";
         }
         catch (Exception ex) { await _dialogs.ShowErrorAsync(ex.Message); }
     }
@@ -161,15 +165,17 @@ public partial class MainWindowViewModel : ViewModelBase
     private async Task ValorarAsync()
     {
         if (ArticuloSeleccionado is null) return;
+        var titulo = ArticuloSeleccionado.Titulo;
+        var id     = ArticuloSeleccionado.Id!.Value;
         try
         {
-            var valoracion = await _dialogs.ShowValorarDialogAsync(ArticuloSeleccionado.Titulo);
+            var valoracion = await _dialogs.ShowValorarDialogAsync(titulo);
             if (valoracion is null) return;
-            _service.AnadirValoracion(ArticuloSeleccionado.Id!.Value,
+            _service.AnadirValoracion(id,
                 valoracion.Nota, valoracion.Comentario,
                 valoracion.PalabrasClave, valoracion.IdUsuario);
             CargarCatalogo();
-            MensajeEstado = $"Valoración añadida a '{ArticuloSeleccionado.Titulo}'.";
+            MensajeEstado = $"Valoración añadida a '{titulo}'.";
         }
         catch (Exception ex) { await _dialogs.ShowErrorAsync(ex.Message); }
     }
@@ -190,6 +196,24 @@ public partial class MainWindowViewModel : ViewModelBase
     // ------------------------------------------------------------------
     // CSV
     // ------------------------------------------------------------------
+
+    // ------------------------------------------------------------------
+    // Búsqueda avanzada
+    // ------------------------------------------------------------------
+
+    [RelayCommand]
+    private async Task BusquedaAvanzadaAsync()
+    {
+        try
+        {
+            var p = await _dialogs.ShowBusquedaAvanzadaAsync();
+            if (p is null) return;
+            var resultados = _service.BuscarItems(p.Titulos, p.Tipo, p.Anio, p.Disponible, p.Isbn);
+            CargarCatalogo(resultados);
+            MensajeEstado = $"{resultados.Count} resultado(s) encontrado(s). (Borra el buscador para ver todo)";
+        }
+        catch (Exception ex) { await _dialogs.ShowErrorAsync(ex.Message); }
+    }
 
     [RelayCommand]
     private async Task ExportarCsvAsync()

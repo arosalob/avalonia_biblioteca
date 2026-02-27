@@ -23,6 +23,17 @@ public class DialogService : IDialogService
         ?? throw new InvalidOperationException("No se encontró la ventana principal.");
 
     // ------------------------------------------------------------------
+    // Búsqueda avanzada
+    // ------------------------------------------------------------------
+
+    public async Task<ParametrosBusqueda?> ShowBusquedaAvanzadaAsync()
+    {
+        var vm  = new BusquedaAvanzadaViewModel();
+        var dlg = new BusquedaAvanzadaView { DataContext = vm };
+        return await dlg.ShowDialog<ParametrosBusqueda?>(GetOwner());
+    }
+
+    // ------------------------------------------------------------------
     // Diálogos de artículo
     // ------------------------------------------------------------------
 

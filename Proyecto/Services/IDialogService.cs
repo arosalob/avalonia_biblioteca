@@ -8,8 +8,9 @@ namespace Proyecto.Services;
 /// </summary>
 public interface IDialogService
 {
-    Task<Articulo?>    ShowArticuloDialogAsync(Articulo? existing = null);
-    Task<Valoracion?>  ShowValorarDialogAsync(string tituloArticulo);
+    Task<Articulo?>          ShowArticuloDialogAsync(Articulo? existing = null);
+    Task<Valoracion?>        ShowValorarDialogAsync(string tituloArticulo);
+    Task<ParametrosBusqueda?> ShowBusquedaAvanzadaAsync();
     Task               ShowValoracionesDialogAsync(IEnumerable<Valoracion> valoraciones,
                                                    string titulo, double? media);
     Task<string?>      ShowSaveFilePickerAsync(string title, string defaultName);

@@ -1,0 +1,74 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Proyecto.ViewModels"
+        x:Class="Proyecto.Views.BusquedaAvanzadaView"
+        x:DataType="vm:BusquedaAvanzadaViewModel"
+        Title="Búsqueda avanzada"
+        Width="520" SizeToContent="Height"
+        MaxHeight="640"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+
+  <StackPanel Margin="18" Spacing="12">
+
+    <!-- ══ TÍTULOS ══════════════════════════════════════════════════ -->
+    <TextBlock Text="Títulos a buscar" FontWeight="SemiBold" FontSize="13"/>
+    <TextBlock FontSize="11" Opacity="0.55"
+               Text="Escribe uno o varios títulos separados por coma o nueva línea (deja vacío para no filtrar por título)."/>
+    <TextBox Text="{Binding TextoTitulos}"
+             AcceptsReturn="True"
+             Height="76"
+             Watermark="Ej: Dune, El Quijote, Clean Code"/>
+
+    <!-- ══ FILTROS ══════════════════════════════════════════════════ -->
+    <TextBlock Text="Filtros adicionales" FontWeight="SemiBold" FontSize="13"
+               Margin="0,6,0,0"/>
+    <TextBlock FontSize="11" Opacity="0.55"
+               Text="Tipo: libro / audiolibro  ·  Año: 2005  ·  Disponible: si / no  ·  ISBN: 0306406152"/>
+
+    <!-- Lista dinámica -->
+    <ItemsControl ItemsSource="{Binding Filtros}">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate DataType="vm:FiltroItem">
+          <Grid ColumnDefinitions="160,*,32" Margin="0,3">
+
+            <ComboBox Grid.Column="0"
+                      ItemsSource="{x:Static vm:FiltroItem.CamposDisponibles}"
+                      SelectedItem="{Binding Campo}"
+                      Margin="0,0,6,0"/>
+
+            <TextBox  Grid.Column="1"
+                      Text="{Binding Valor}"
+                      Watermark="valor…"
+                      Margin="0,0,6,0"/>
+
+            <Button   Grid.Column="2"
+                      Content="✕"
+                      Padding="4,2"
+                      ToolTip.Tip="Quitar filtro"
+                      Command="{Binding $parent[Window].DataContext.QuitarFiltroCommand}"
+                      CommandParameter="{Binding}"/>
+          </Grid>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+
+    <Button Content="＋ Añadir filtro"
+            Command="{Binding AgregarFiltroCommand}"
+            HorizontalAlignment="Left"
+            Padding="10,5"/>
+
+    <!-- ══ BOTONES ══════════════════════════════════════════════════ -->
+    <Separator Margin="0,8"/>
+
+    <StackPanel Orientation="Horizontal"
+                HorizontalAlignment="Center"
+                Spacing="10"
+                Margin="0,0,0,4">
+      <Button Content="🔍 Buscar"  MinWidth="100" Click="OnBuscar"/>
+      <Button Content="🧹 Limpiar" MinWidth="100" Click="OnLimpiar"/>
+      <Button Content="Cancelar"   MinWidth="100" Click="OnCancelar"/>
+    </StackPanel>
+
+  </StackPanel>
+</Window>
