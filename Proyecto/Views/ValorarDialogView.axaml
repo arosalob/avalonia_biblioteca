@@ -1,0 +1,54 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Proyecto.ViewModels"
+        x:Class="Proyecto.Views.ValorarDialogView"
+        x:DataType="vm:ValorarDialogViewModel"
+        Title="Añadir valoración"
+        Width="420" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+
+  <Grid Margin="20" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+        ColumnDefinitions="130,*">
+
+    <!-- Cabecera -->
+    <TextBlock Grid.Row="0" Grid.ColumnSpan="2"
+               Text="{Binding TituloArticulo}"
+               FontSize="15" FontWeight="SemiBold"
+               TextWrapping="Wrap" Margin="0,0,0,12"/>
+
+    <!-- Nota -->
+    <TextBlock Grid.Row="1" Grid.Column="0" Text="Nota * (0–10)" VerticalAlignment="Center" Margin="0,6"/>
+    <TextBox   Grid.Row="1" Grid.Column="1" Text="{Binding NotaStr}" MaxWidth="100" HorizontalAlignment="Left" Margin="0,6"/>
+
+    <!-- Usuario -->
+    <TextBlock Grid.Row="2" Grid.Column="0" Text="Usuario *" VerticalAlignment="Center" Margin="0,6"/>
+    <TextBox   Grid.Row="2" Grid.Column="1" Text="{Binding IdUsuario}" Margin="0,6"/>
+
+    <!-- Comentario -->
+    <TextBlock Grid.Row="3" Grid.Column="0" Text="Comentario" VerticalAlignment="Top" Margin="0,8"/>
+    <TextBox   Grid.Row="3" Grid.Column="1" Text="{Binding Comentario}"
+               AcceptsReturn="True" Height="72" TextWrapping="Wrap"
+               Margin="0,6" VerticalAlignment="Stretch"/>
+
+    <!-- Palabras clave -->
+    <TextBlock Grid.Row="4" Grid.Column="0" Text="Palabras clave" VerticalAlignment="Center" Margin="0,6"/>
+    <TextBox   Grid.Row="4" Grid.Column="1" Text="{Binding PalabrasClave}"
+               Watermark="ej: aventura, clásico" Margin="0,6"/>
+
+    <!-- Error -->
+    <TextBlock Grid.Row="5" Grid.ColumnSpan="2"
+               Text="{Binding ErrorMensaje}" Foreground="Red" TextWrapping="Wrap"
+               IsVisible="{Binding ErrorMensaje, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+               Margin="0,4"/>
+
+    <!-- Botones -->
+    <StackPanel Grid.Row="6" Grid.ColumnSpan="2"
+                Orientation="Horizontal" HorizontalAlignment="Center"
+                Spacing="12" Margin="0,14,0,4">
+      <Button Content="Guardar"  MinWidth="90" Click="OnGuardar"/>
+      <Button Content="Cancelar" MinWidth="90" Click="OnCancelar"/>
+    </StackPanel>
+
+  </Grid>
+</Window>

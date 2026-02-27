@@ -1,0 +1,73 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Proyecto.ViewModels"
+        x:Class="Proyecto.Views.ArticuloDialogView"
+        x:DataType="vm:ArticuloDialogViewModel"
+        Title="Artículo"
+        Width="440" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+
+  <Grid Margin="20" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+        ColumnDefinitions="140,*">
+
+    <!-- Tipo -->
+    <TextBlock Grid.Row="0" Grid.Column="0" Text="Tipo *" VerticalAlignment="Center" Margin="0,4"/>
+    <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Spacing="16" Margin="0,4">
+      <RadioButton Content="Libro"      GroupName="tipo"
+                   IsChecked="{Binding EsLibro, Mode=OneWay}"
+                   Command="{Binding SetTipoCommand}" CommandParameter="libro"/>
+      <RadioButton Content="Audiolibro" GroupName="tipo"
+                   IsChecked="{Binding EsAudiolibro, Mode=OneWay}"
+                   Command="{Binding SetTipoCommand}" CommandParameter="audiolibro"/>
+    </StackPanel>
+
+    <!-- Título -->
+    <TextBlock Grid.Row="1" Grid.Column="0" Text="Título *" VerticalAlignment="Center" Margin="0,6"/>
+    <TextBox    Grid.Row="1" Grid.Column="1" Text="{Binding Titulo}" Margin="0,6"/>
+
+    <!-- Año -->
+    <TextBlock Grid.Row="2" Grid.Column="0" Text="Año *" VerticalAlignment="Center" Margin="0,6"/>
+    <TextBox    Grid.Row="2" Grid.Column="1" Text="{Binding AnioStr}" Margin="0,6" MaxWidth="120" HorizontalAlignment="Left"/>
+
+    <!-- Fecha adquisición -->
+    <TextBlock Grid.Row="3" Grid.Column="0" Text="Adquisición *&#x0a;(AAAA-MM-DD)" VerticalAlignment="Center" Margin="0,6"/>
+    <TextBox    Grid.Row="3" Grid.Column="1" Text="{Binding FechaAdquisicion}" Margin="0,6" MaxWidth="160" HorizontalAlignment="Left"/>
+
+    <!-- LIBRO -->
+    <StackPanel Grid.Row="4" Grid.ColumnSpan="2"
+                IsVisible="{Binding EsLibro}" Margin="0,4">
+      <Grid ColumnDefinitions="140,*">
+        <TextBlock Grid.Column="0" Text="ISBN-10 *" VerticalAlignment="Center"/>
+        <TextBox   Grid.Column="1" Text="{Binding Isbn}" MaxWidth="180" HorizontalAlignment="Left"/>
+      </Grid>
+    </StackPanel>
+
+    <!-- AUDIOLIBRO -->
+    <StackPanel Grid.Row="5" Grid.ColumnSpan="2"
+                IsVisible="{Binding EsAudiolibro}" Margin="0,4">
+      <Grid ColumnDefinitions="140,*" RowDefinitions="Auto,Auto">
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Disponible desde *&#x0a;(AAAA-MM-DD)" VerticalAlignment="Center" Margin="0,4"/>
+        <TextBox   Grid.Row="0" Grid.Column="1" Text="{Binding FechaInicio}" Margin="0,4" MaxWidth="160" HorizontalAlignment="Left"/>
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Disponible hasta *&#x0a;(AAAA-MM-DD)" VerticalAlignment="Center" Margin="0,4"/>
+        <TextBox   Grid.Row="1" Grid.Column="1" Text="{Binding FechaFin}" Margin="0,4" MaxWidth="160" HorizontalAlignment="Left"/>
+      </Grid>
+    </StackPanel>
+
+    <!-- Error -->
+    <TextBlock Grid.Row="6" Grid.ColumnSpan="2"
+               Text="{Binding ErrorMensaje}"
+               Foreground="Red" TextWrapping="Wrap"
+               IsVisible="{Binding ErrorMensaje, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+               Margin="0,4"/>
+
+    <!-- Botones -->
+    <StackPanel Grid.Row="7" Grid.ColumnSpan="2"
+                Orientation="Horizontal" HorizontalAlignment="Center"
+                Spacing="12" Margin="0,14,0,4">
+      <Button Content="Guardar"   Name="BtnGuardar"  MinWidth="90" Click="OnGuardar"/>
+      <Button Content="Cancelar"  Name="BtnCancelar" MinWidth="90" Click="OnCancelar"/>
+    </StackPanel>
+
+  </Grid>
+</Window>

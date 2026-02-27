@@ -1,11 +1,17 @@
 using Avalonia.Controls;
+using Proyecto.ViewModels;
 
-namespace Proyecto;
+namespace Proyecto.Views;
 
-public partial class MainWindow : Window
+public partial class MainWindowView : Window
 {
-    public MainWindow()
+    public MainWindowView()
     {
         InitializeComponent();
+        Loaded += (_, _) =>
+        {
+            if (DataContext is MainWindowViewModel vm)
+                vm.RecargarCatalogo();
+        };
     }
 }
